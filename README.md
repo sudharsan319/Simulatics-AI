@@ -17,7 +17,6 @@ It integrates ROS2 Humble, turtlesim, Docker, and an AI assistant to generate an
 
 🔒 Secure .env management (with .env.example for reference)
 
-📂 Project Structure
 Simulatics-AI/
 │
 ├── backend/                  # FastAPI backend (LLM + orchestrator)
@@ -47,6 +46,7 @@ Simulatics-AI/
 ├── .env.example              # Example environment variables
 ├── .gitignore
 └── README.md
+
 
 ⚙️ Setup Instructions
 1. Clone the repository
@@ -127,3 +127,4 @@ Never commit API keys.
 🤝 Contributing
 
 Contributions welcome! Fork the repo and create a PR 🚀
+
