@@ -1,0 +1,44 @@
+# Node.js
+node_modules/
+.next/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Virtual env
+.venv/
+env/
+venv/
+
+# ROS/colcon build artifacts
+build/
+install/
+log/
+
+# Docker
+*.pid
+*.sock
+data/
+*.log
+
+# Environment variables
+.env
+.env.local
+.env.*
+!.env.example  # keep a safe template file if needed
+
+# IDE/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

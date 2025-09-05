@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>user_pkg</name>
+  <version>0.0.1</version>
+  <description>User-generated node</description>
+  <maintainer email="sandbox@ros.local">sandbox</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>turtlesim</exec_depend>
+
+</package>

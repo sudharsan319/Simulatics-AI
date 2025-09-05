@@ -1,0 +1,39 @@
+# Sandbox container with ROS2 Humble + turtlesim + noVNC
+FROM ros:humble-ros-core
+
+# Create non-root user
+RUN useradd -ms /bin/bash sandbox
+USER sandbox
+WORKDIR /home/sandbox
+
+USER root
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install turtlesim + colcon build tools + Python deps + GUI/VNC tools
+RUN sed -i 's|http://archive.ubuntu.com/ubuntu/|http://mirror.0x.sg/ubuntu/|g' /etc/apt/sources.list && \
+    sed -i 's|http://security.ubuntu.com/ubuntu|http://mirror.0x.sg/ubuntu|g' /etc/apt/sources.list && \
+    apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \
+    ros-humble-turtlesim \
+    python3-pip python3-colcon-common-extensions \
+    xfce4 xfce4-terminal \
+    tigervnc-standalone-server \
+    novnc websockify \
+    && rm -rf /var/lib/apt/lists/*
+
+
+# Switch back to sandbox user
+USER sandbox
+WORKDIR /home/sandbox/ws
+RUN mkdir -p src
+
+# Copy entry script
+COPY --chmod=755 start_sim.sh /home/sandbox/start_sim.sh
+
+# Expose noVNC port
+EXPOSE 8080
+
+# Start VNC + noVNC and then run turtlesim
+CMD bash -c "\
+    vncserver :1 -geometry 1280x800 -depth 24 && \
+    websockify --web=/usr/share/novnc/ 8080 localhost:5901 & \
+    /home/sandbox/start_sim.sh"

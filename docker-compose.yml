@@ -1,0 +1,44 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.api
+    container_name: backend
+    env_file:
+      - .env
+    ports:
+      - "${BACKEND_PORT}:8000"
+    depends_on:
+      - sandbox
+    volumes:
+      - ./backend:/app
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  # frontend:
+  #   build: ./frontend/rosai
+  #   container_name: frontend
+  #   env_file:
+  #     - .env
+  #   ports:
+  #     - "${FRONTEND_PORT}:3000"
+  #   depends_on:
+  #     - backend
+  #   volumes:
+  #     - ./frontend:/app
+
+  sandbox:
+    build: 
+      context: ./sandbox
+      dockerfile: Dockerfile.sandbox
+    container_name: sandbox
+    env_file:
+      - .env
+    ports:
+      - "${SANDBOX_PORT}:11345"
+      - "11346:11346"   # Websocket server for Gazebo GUI if needed
+      - "8080:8080"
+    privileged: true
+    volumes:
+      - ./sandbox:/sandbox
+      - ./data/worlds:/root/.gazebo/worlds
