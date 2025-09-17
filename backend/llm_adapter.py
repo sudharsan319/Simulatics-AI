@@ -1,7 +1,7 @@
-import openai
+from openai import OpenAI
 import os
 
-openai.api_key = os.getenv("OPENAI_API_KEY")
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 def generate_code(prompt: str, sim: str) -> str:
     """
@@ -19,7 +19,7 @@ Constraints:
 """
     user_prompt = f"User request: {prompt}. Simulation: {sim}."
     
-    resp = openai.ChatCompletion.create(
+    resp = client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[
             {"role": "system", "content": system_prompt},
@@ -28,5 +28,5 @@ Constraints:
         temperature=0
     )
 
-    code = resp["choices"][0]["message"]["content"].strip()
+    code = resp.choices[0].message.content.strip()
     return code
